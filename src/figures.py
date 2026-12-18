@@ -226,7 +226,7 @@ def plot_history(monthly):
     order = drop.sort_values(ascending=False).index
     worst = order[0]
 
-    fig, axes = plt.subplots(1, 5, figsize=(183 * MM, 70 * MM), sharex=True, sharey=True)
+    fig, axes = plt.subplots(1, 5, figsize=(183 * MM, 92 * MM), sharex=True, sharey=True)
     for ax, city in zip(axes, order):
         ax.axhline(100, color="0.75", linewidth=1, zorder=0)
         ax.plot(index.index, index[city], color=COLORS[city], linewidth=2)
