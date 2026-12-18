@@ -91,6 +91,3 @@ Nė viena eilutė neištrinta. Visi skaičiai ir sprendimų priežastys: [kokyb�
 - Airbnb šiek tiek pastumia skelbimų koordinates, todėl vietos apytikslės.
 - Lisabonos rinkinys apima ir aplinkines vietoves (pvz., Kaskaišą), ne tik patį miestą.
 
-## DI naudojimas
-
-Projektas darytas su kodavimo agentu Claude (Anthropic). Claude parašė kodą, kokybės ataskaitą, paveikslus ir šio README tekstą.
