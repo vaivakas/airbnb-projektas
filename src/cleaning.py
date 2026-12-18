@@ -1,0 +1,88 @@
+"""Valymo funkcijos. Kiekviena sutvarko vieną vertę.
+
+Pavyzdžių patikrinimas:  python -m doctest src/cleaning.py
+(jei nieko neparašo, visi pavyzdžiai teisingi)
+"""
+
+import html
+import re
+
+MAX_PRICE = 10_000  # didesnė kaina už naktį laikoma įtartina
+
+
+def parse_price(text):
+    """Kainą iš teksto paverčia skaičiumi.
+
+    >>> parse_price("$1,234.50")
+    1234.5
+
+    Blogas atvejis: kainos nėra arba tai ne skaičius.
+
+    >>> parse_price("nežinoma") is None
+    True
+    >>> parse_price(float("nan")) is None
+    True
+    """
+    if not isinstance(text, str):
+        return None
+    cleaned = text.replace("$", "").replace(",", "").strip()
+    try:
+        return float(cleaned)
+    except ValueError:
+        return None
+
+
+def is_suspicious_price(price):
+    """Pasako, ar kaina įtartina: 0 ar mažesnė arba didesnė už MAX_PRICE.
+
+    >>> is_suspicious_price(130.0)
+    False
+
+    Blogi atvejai:
+
+    >>> is_suspicious_price(58412.0)
+    True
+    >>> is_suspicious_price(0)
+    True
+    """
+    return price <= 0 or price > MAX_PRICE
+
+
+def parse_bathrooms(text):
+    """Iš vonios aprašymo ištraukia vonių skaičių.
+
+    >>> parse_bathrooms("1.5 shared baths")
+    1.5
+
+    Blogas atvejis: skaičiaus nėra, bet „half-bath“ reiškia pusę vonios.
+
+    >>> parse_bathrooms("Shared half-bath")
+    0.5
+    >>> parse_bathrooms(None) is None
+    True
+    """
+    if not isinstance(text, str):
+        return None
+    number = re.search(r"\d+(\.\d+)?", text)
+    if number:
+        return float(number.group())
+    if "half-bath" in text.lower():
+        return 0.5
+    return None
+
+
+def clean_name(text):
+    """Sutvarko skelbimo pavadinimą: HTML likučius ir nereikalingus tarpus.
+
+    >>> clean_name("Old Town flat")
+    'Old Town flat'
+
+    Blogas atvejis: pavadinime liko HTML kodas.
+
+    >>> clean_name("Bed &amp; Breakfast<br />  Riga ")
+    'Bed & Breakfast Riga'
+    """
+    if not isinstance(text, str):
+        return None
+    without_tags = re.sub(r"<br\s*/?>", " ", text)
+    return " ".join(html.unescape(without_tags).split())
