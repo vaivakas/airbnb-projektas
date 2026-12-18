@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 from matplotlib.path import Path as Shape
 
-from cleaning import is_suspicious_price, parse_bathrooms, parse_price
+from cleaning import fix_encoding, is_suspicious_price, parse_bathrooms, parse_price
 from download import CITIES, PROJECT, RAW
 
 PROCESSED = PROJECT / "data" / "processed"
@@ -74,7 +74,7 @@ def tidy_listings(raw, city):
         "city": raw["city"],
         "data_date": CITIES[city].split("/")[-1],
         "listing_id": raw["id"],
-        "neighbourhood": raw["neighbourhood_cleansed"],
+        "neighbourhood": raw["neighbourhood_cleansed"].map(fix_encoding),
         "latitude": raw["latitude"],
         "longitude": raw["longitude"],
         "room_type": raw["room_type"],
@@ -93,6 +93,7 @@ def tidy_listings(raw, city):
     tidy["rating_one_review"] = (tidy["rating"] == 5) & (tidy["n_reviews"] == 1)
     tidy["outside_city"] = ~is_inside_city(city, tidy["longitude"], tidy["latitude"])
     tidy["name_broken"] = raw["name"].map(is_broken_name).astype(bool)
+    tidy["neighbourhood_fixed"] = tidy["neighbourhood"] != raw["neighbourhood_cleansed"]
     return tidy
 
 

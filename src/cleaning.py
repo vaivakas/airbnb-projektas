@@ -86,3 +86,28 @@ def clean_name(text):
         return None
     without_tags = re.sub(r"<br\s*/?>", " ", text)
     return " ".join(html.unescape(without_tags).split())
+
+
+def fix_encoding(text):
+    """Atstato tekstą, kurio raidės buvo perskaitytos neteisinga koduote.
+
+    >>> fix_encoding("Gràcia")
+    'Gràcia'
+
+    Blogi atvejai: UTF-8 tekstas (Ryga) ir senos Mac koduotės tekstas (Viena).
+
+    >>> fix_encoding("Vecpils\\xc4\\x93ta")
+    'Vecpilsēta'
+    >>> fix_encoding("D\\x9abling")
+    'Döbling'
+    """
+    if not isinstance(text, str):
+        return None
+    # Šie nematomi ženklai tikrame tekste nevartojami: tai sugadinimo požymis.
+    looks_mac = re.search(r"[\x80-\x9f]", text)
+    try:
+        return text.encode("latin-1").decode("utf-8")
+    except UnicodeDecodeError:
+        return text.encode("latin-1").decode("mac_roman") if looks_mac else text
+    except UnicodeEncodeError:
+        return text
