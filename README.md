@@ -83,4 +83,4 @@ Visi skelbimai lieka bendroje lentelėje. 10 307 skelbimai neturėjo atsiliepim�
 
 ## DI naudojimas
 
-Projektą dariau su kodavimo agentu Claude. Jis parašė kodą, kokybės ataskaitą, paveikslus ir README tekstą. Vėliau projektą peržiūrėjo mano mama: pataisymus (griežtesnį kainų patikrinimą, 6-ą paveikslą, `uv` aplinką, README pakeitimus) parengė OpenAI Codex.
+Pagalbai su projektu naudojau Open AI code.
