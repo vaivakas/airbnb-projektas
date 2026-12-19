@@ -4,6 +4,7 @@ Pavyzdžių patikrinimas:  python -m doctest src/cleaning.py
 (jei nieko neparašo, visi pavyzdžiai teisingi)
 """
 
+import json
 import html
 import re
 
@@ -111,3 +112,22 @@ def fix_encoding(text):
         return text.encode("latin-1").decode("mac_roman") if looks_mac else text
     except UnicodeEncodeError:
         return text
+
+
+def currency(text):
+    """Perskaito pasiūlymo valiutą. Nežinomos valiutos nespėja.
+
+    >>> currency('{"quote":{"currency":"EUR"}}')
+    'EUR'
+    >>> currency('{"quote":null}') is None
+    True
+    >>> currency("sugadinta") is None
+    True
+    """
+    if not isinstance(text, str):
+        return None
+    try:
+        quote = json.loads(text).get("quote") or {}
+        return quote.get("currency")
+    except (ValueError, AttributeError):
+        return None

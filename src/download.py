@@ -1,4 +1,4 @@
-"""Atsisiunčia Inside Airbnb duomenis į data/raw/<miestas>/.
+"""Atsisiunčia Inside Airbnb duomenis į data/raw/<miestas>/<data>/.
 
 Paleidimas iš projekto aplanko:  python src/download.py
 Duomenų šaltinis: https://insideairbnb.com (CC BY 4.0)
@@ -14,14 +14,26 @@ RAW = PROJECT / "data" / "raw"
 
 BASE_URL = "https://data.insideairbnb.com"
 
-# Naujas miestas = viena nauja eilutė. Data yra duomenų rinkinio data.
+# Miestas, duomenų kelias, pavadinimas, vietininkas ir spalva (Okabe–Ito).
+# Lyginame tik miestus, kurių pasiūlymai teikiami eurais.
 CITIES = {
-    "Riga": "latvia/riga/riga/2026-09-25",
-    "Lisbon": "portugal/lisbon/lisbon/2026-09-19",
-    "Athens": "greece/attica/athens/2026-09-22",
-    "Vienna": "austria/vienna/vienna/2026-09-17",
-    "Barcelona": "spain/catalonia/barcelona/2026-09-17",
+    "Riga": ("latvia/riga/riga/2026-09-25", "Ryga", "Rygoje", "#0072B2"),
+    "Lisbon": ("portugal/lisbon/lisbon/2026-09-19", "Lisabona", "Lisabonoje", "#E69F00"),
+    "Athens": ("greece/attica/athens/2026-09-22", "Atėnai", "Atėnuose", "#56B4E9"),
+    "Vienna": ("austria/vienna/vienna/2026-09-17", "Viena", "Vienoje", "#009E73"),
+    "Barcelona": ("spain/catalonia/barcelona/2026-09-17", "Barselona", "Barselonoje", "#D55E00"),
 }
+
+
+def data_date(city):
+    """Data yra paskutinė šaltinio kelio dalis."""
+    return CITIES[city][0].split("/")[-1]
+
+
+def raw_dir(city):
+    """Kiekvienai duomenų versijai skirtas atskiras aplankas."""
+    return RAW / city.lower() / data_date(city)
+
 
 # Šių trijų failų reikia kiekvienam miestui.
 FILES = [
@@ -52,11 +64,11 @@ def download_file(url, target):
 
 
 def main():
-    for city, path in CITIES.items():
-        print(city)
+    for city, (path, name_lt, where, color) in CITIES.items():
+        print(name_lt)
         for name in FILES:
             url = f"{BASE_URL}/{path}/{name}"
-            target = RAW / city.lower() / Path(name).name
+            target = raw_dir(city) / Path(name).name
             download_file(url, target)
 
 
