@@ -1,6 +1,6 @@
 # „Airbnb“ nakties kainos ir atsiliepimų sezoniškumas penkiuose miestuose
 
-Mokomoji [Vaivos projekto](https://github.com/vaivakas/airbnb-projektas/tree/17166a653b06794558044e864d4651dfa19ccdf6) peržiūra. Pakeitimus parengė „OpenAI Codex“. Originalas ir šios versijos pakeitimai atskirti „Git“ istorijoje.
+Autorė: Vaiva. Kurso „biod2026“ duomenų analizės projektas.
 
 ## Klausimas
 
@@ -20,10 +20,10 @@ Kaip skiriasi trumpų viešnagių nakties kainos Rygoje, Lisabonoje, Atėnuose, 
 
 ## Kaip paleisti
 
-Reikia [Git](https://git-scm.com/) ir [uv](https://docs.astral.sh/uv/). Jei turite failą `airbnb.bundle`, jo aplanke vykdykite šias komandas.
+Reikia [Git](https://git-scm.com/) ir [uv](https://docs.astral.sh/uv/). Įvykdykite šias komandas:
 
 ```sh
-git clone -b perziura airbnb.bundle airbnb-projektas
+git clone https://github.com/vaivakas/airbnb-projektas.git
 cd airbnb-projektas
 uv run --locked python src/run_all.py
 ```
@@ -83,4 +83,4 @@ Visi skelbimai lieka bendroje lentelėje. 10 307 skelbimai neturėjo atsiliepim�
 
 ## DI naudojimas
 
-[Ankstesniame originalo README](https://github.com/vaivakas/airbnb-projektas/blob/fa85e691f5924a38896383df3bc292238ae78380/README.md) nurodyta, kad „Claude“ parengė kodą, kokybės ataskaitą, paveikslus ir tekstą. Šios mokomosios versijos patikrą, kodo bei sąsiuvinio pakeitimus, grafikų atnaujinimą ir tekstą parengė „OpenAI Codex“. Studentės savarankiško indėlio iš saugyklos nustatyti negalima.
+Projektą dariau su kodavimo agentu Claude. Jis parašė kodą, kokybės ataskaitą, paveikslus ir README tekstą. Vėliau projektą peržiūrėjo mano mama: pataisymus (griežtesnį kainų patikrinimą, 6-ą paveikslą, `uv` aplinką, README pakeitimus) parengė OpenAI Codex.
