@@ -1,0 +1,13 @@
+[project]
+name = "airbnb-projektas"
+version = "1.0.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "numpy>=2,<3",
+    "pandas==3.0.3",
+    "matplotlib==3.11.0",
+    "requests>=2,<3",
+    "nbconvert>=7,<8",
+    "ipykernel",
+    "jinja2>=3,<4",
+]

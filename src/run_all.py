@@ -3,6 +3,7 @@
 Paleidimas:  python src/run_all.py
 """
 
+import os
 import subprocess
 import sys
 
@@ -15,7 +16,7 @@ STEPS = {
     "Atsisiunčiami duomenys": [PYTHON, "src/download.py"],
     "Kuriamos tvarkingos lentelės": [PYTHON, "src/prepare.py"],
     "Paleidžiama kokybės ataskaita": [
-        PYTHON, "-m", "nbconvert", "--to", "notebook", "--execute", "--inplace",
+        PYTHON, "-m", "nbconvert", "--to", "notebook", "--execute", "--inplace", "--ExecutePreprocessor.timeout=300",
         "notebooks/01_quality.ipynb",
     ],
     "Piešiami paveikslai": [PYTHON, "src/figures.py"],
@@ -23,6 +24,7 @@ STEPS = {
 
 
 def main():
+    os.environ["PYTHONUTF8"] = "1"  # lietuviški užrašai ir Windows aplinkoje
     for name, command in STEPS.items():
         print(f"\n== {name}", flush=True)
         # check=True: jei žingsnis nepavyksta, toliau neinama.
