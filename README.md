@@ -83,4 +83,4 @@ Visi skelbimai lieka bendroje lentelėje. 10 307 skelbimai neturėjo atsiliepim�
 
 ## DI naudojimas
 
-Pagalbai su projektu naudojau Open AI code bei claude.
+Pagalbai su projektu naudojau Open AI code bei claude. Naudojau kodo rašymui.
